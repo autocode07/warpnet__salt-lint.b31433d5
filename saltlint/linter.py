@@ -21,7 +21,8 @@ class SaltLintRule(object):
         self.config = config
 
     def __repr__(self):
-        return self.id + ": " + self.shortdesc
+        """TODO: Implement this function"""
+        return self.id
 
     def verbose(self):
         return self.id + ": " + self.shortdesc + "\n " + self.description
