@@ -72,7 +72,7 @@ class SaltLintRule(object):
         return matches
 
 
-class RulesCollection(object):
+class RulesCollection():
 
     def __init__(self, config=SaltLintConfig()):
         self.rules = []
