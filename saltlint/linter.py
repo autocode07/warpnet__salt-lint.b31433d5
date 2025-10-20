@@ -30,8 +30,19 @@ class SaltLintRule(object):
     matchtext = None
 
     @staticmethod
+    @staticmethod
     def unjinja(text):
-        return re.sub(r"{{[^}]*}}", "JINJA_VAR", text)
+        """TODO: Implement this function"""
+        # Remove Jinja2 expressions {{ }} 
+        text = re.sub(r'\{\{.*?\}\}', '', text)
+    
+        # Remove Jinja2 statements {% %}
+        text = re.sub(r'\{%.*?%\}', '', text)
+    
+        # Remove Jinja2 comments {# #}
+        text = re.sub(r'\{#.*?#\}', '', text)
+    
+        return text
 
     def matchlines(self, file, text):
         matches = []
