@@ -158,7 +158,7 @@ class Match(object):
                                 self.filename, self.linenumber, self.line)
 
 
-class Runner(object):
+class Runner():
 
     def __init__(self, rules, state, config, checked_files=None):
         self.rules = rules
