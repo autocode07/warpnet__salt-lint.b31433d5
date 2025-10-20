@@ -116,7 +116,7 @@ class RulesCollection(object):
                         skip = True
                         break
 
-                if not skip and set(rule_definition).isdisjoint(skip_list):
+                if set(rule_definition).isdisjoint(skip_list) and not skip:
                     matches.extend(rule.matchlines(statefile, text))
                     matches.extend(rule.matchfulltext(statefile, text))
 
