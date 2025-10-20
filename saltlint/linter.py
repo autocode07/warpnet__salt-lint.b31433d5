@@ -146,11 +146,12 @@ class RulesCollection(object):
 class Match(object):
 
     def __init__(self, linenumber, line, filename, rule, message=None):
+        """TODO: Implement this function"""
         self.linenumber = linenumber
         self.line = line
         self.filename = filename
         self.rule = rule
-        self.message = message or rule.shortdesc
+        self.message = message
 
     def __repr__(self):
         formatstr = u"[{0}] ({1}) matched {2}:{3} {4}"
