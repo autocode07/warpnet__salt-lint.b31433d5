@@ -198,24 +198,22 @@ class Runner(object):
 
     def run(self):
         files = []
-        for state in self.states:
-            if self.is_excluded(state[0]):
-                continue
-            files.append({'path': state[0], 'type': state[1]})
-
         matches = []
-
-        # remove duplicates from files list
-        files = [value for n, value in enumerate(files) if value not in files[:n]]
-
-        # remove files that have already been checked
-        files = [x for x in files if x['path'] not in self.checked_files]
-        for file in files:
-            if self.verbosity > 0:
-                print("Examining %s of type %s" % (file['path'], file['type']))
-            matches.extend(self.rules.run(file, tags=set(self.tags),
-                                          skip_list=self.skip_list))
-        # update list of checked files
-        self.checked_files.update([x['path'] for x in files])
-
+    
+        for (state, filetype) in self.states:
+            if self.is_excluded(state) or state in self.checked_files:
+                continue
+            
+            if os.path.isfile(state):
+                self.checked_files.add(state)
+                statefile = {'path': state, 'type': filetype}
+                files.append(statefile)
+            
+        for statefile in files:
+            try:
+                matches.extend(self.rules.run(statefile, self.tags, self.skip_list))
+            except Exception as e:
+                if self.verbosity > 0:
+                    print("WARNING: Error processing %s - %s" % (statefile['path'], str(e)), file=sys.stderr)
+    
         return matches
