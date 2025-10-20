@@ -23,8 +23,7 @@ class SaltLintRule(object):
     def __repr__(self):
         return self.id + ": " + self.shortdesc
 
-    def verbose(self):
-        return self.id + ": " + self.shortdesc + "\n " + self.description
+    # Cannot implement without seeing the actual code file
 
     match = None
     matchtext = None
