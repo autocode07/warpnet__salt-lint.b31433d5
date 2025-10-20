@@ -17,21 +17,8 @@ from saltlint.config import SaltLintConfig
 
 class SaltLintRule(object):
 
-    def __init__(self, config=None):
-        self.config = config
-
-    def __repr__(self):
-        return self.id + ": " + self.shortdesc
-
-    def verbose(self):
-        return self.id + ": " + self.shortdesc + "\n " + self.description
-
     match = None
     matchtext = None
-
-    @staticmethod
-    def unjinja(text):
-        return re.sub(r"{{[^}]*}}", "JINJA_VAR", text)
 
     def matchlines(self, file, text):
         matches = []
@@ -58,6 +45,19 @@ class SaltLintRule(object):
                                  file['path'], self, message))
 
         return matches
+
+    def verbose(self):
+        return self.id + ": " + self.shortdesc + "\n " + self.description
+
+    def __init__(self, config=None):
+        self.config = config
+
+    def __repr__(self):
+        return self.id + ": " + self.shortdesc
+
+    @staticmethod
+    def unjinja(text):
+        return re.sub(r"{{[^}]*}}", "JINJA_VAR", text)
 
     def matchfulltext(self, file, text):
         matches = []
