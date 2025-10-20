@@ -17,9 +17,6 @@ from saltlint.config import SaltLintConfig
 
 class SaltLintRule(object):
 
-    def __init__(self, config=None):
-        self.config = config
-
     def __repr__(self):
         return self.id + ": " + self.shortdesc
 
